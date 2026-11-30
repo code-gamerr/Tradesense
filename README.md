@@ -3,9 +3,12 @@
 A behavioral analytics platform for retail investors that reveals **how you trade**, not just what you traded. Get AI-powered insights, track strategy performance, and improve your trading decisions.
 
 ![React](https://img.shields.io/badge/React-19.2.5-blue)
-![Firebase](https://img.shields.io/badge/Firebase-12.12.0-orange)
+![Firebase](https://img.shields.io/badge/Firebase-13.4.0-orange)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.1-38bdf8)
 ![License](https://img.shields.io/badge/License-MIT-green)
+[![CI](https://github.com/code-gamerr/Tradesense/actions/workflows/ci.yml/badge.svg)](https://github.com/code-gamerr/Tradesense/actions/workflows/ci.yml)
+
+🚀 **Live Demo**: [https://code-gamerr.github.io/Tradesense/](https://code-gamerr.github.io/Tradesense/)
 
 ## 🎯 Problem Statement
 
@@ -62,6 +65,7 @@ Rule-based behavioral pattern analysis:
 - **Backend**: Firebase (Authentication + Firestore)
 - **State Management**: Context API + Custom Hooks
 - **Build Tool**: Vite
+- **Testing**: Vitest + Testing Library
 
 ## 🚀 Getting Started
 
@@ -74,12 +78,14 @@ Rule-based behavioral pattern analysis:
 ### Installation
 
 1. **Clone the repository**
+
 ```bash
-git clone https://github.com/yourusername/tradesense-ai.git
-cd tradesense-ai
+git clone https://github.com/code-gamerr/Tradesense.git
+cd Tradesense
 ```
 
 2. **Install dependencies**
+
 ```bash
 npm install
 ```
@@ -87,6 +93,7 @@ npm install
 3. **Configure Firebase**
 
 Create a `.env` file in the root directory:
+
 ```env
 VITE_FIREBASE_API_KEY=your_api_key
 VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
@@ -96,19 +103,22 @@ VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 VITE_FIREBASE_APP_ID=your_app_id
 ```
 
+> **Note**: Firebase web config values are not secret and are meant to identify your Firebase project. See [Firebase docs](https://firebase.google.com/docs/web/setup#config-object) for more information.
+
 4. **Set up Firebase**
 
 - Go to [Firebase Console](https://console.firebase.google.com/)
 - Create a new project
 - Enable **Authentication** → Email/Password
 - Create **Firestore Database** in production mode
-- Copy your config to `.env`
+- Copy your config values to `.env`
 
 5. **Deploy Firestore Security Rules**
 
 In Firebase Console → Firestore Database → Rules, paste the content from `firestore.rules` and publish.
 
 6. **Run the development server**
+
 ```bash
 npm run dev
 ```
@@ -127,53 +137,73 @@ tradesense-ai/
 │   ├── services/         # Firebase services
 │   ├── utils/            # Utility functions (AI insights, stats)
 │   ├── constants/        # App constants
-│   └── routes/           # Route protection
+│   ├── routes/           # Route protection
+│   └── test/             # Test setup
 ├── public/               # Static assets
+├── .github/workflows/    # CI/CD pipelines
 ├── firestore.rules       # Firestore security rules
 └── .env.example          # Environment variables template
 ```
 
-## 🎨 Screenshots
+## 🧪 Testing
 
-### Dashboard
-View your trading statistics, AI insights, and recent trades.
+Run the test suite:
 
-### Add Trade
-Log trades with auto-calculated P&L preview.
+```bash
+npm test
+```
 
-### Analytics
-Track your performance over time with interactive charts.
+Run tests in watch mode:
+
+```bash
+npm run test:watch
+```
+
+Run tests with UI:
+
+```bash
+npm run test:ui
+```
 
 ## 🔒 Security
 
-- User-scoped Firestore security rules
+- User-scoped Firestore security rules (users can only read/write their own data)
 - Protected routes requiring authentication
-- Environment variables for sensitive config
+- Environment variables for Firebase configuration
 - Firebase Auth for secure authentication
+- Regular dependency audits and security scans
+- Automated secret scanning with Gitleaks
+- CodeQL security analysis
 
 ## 🚢 Deployment
 
-### Vercel (Recommended)
+This project is deployed to **GitHub Pages** automatically on every push to the `main` branch.
 
-1. Push your code to GitHub
-2. Import project in [Vercel](https://vercel.com)
-3. Add environment variables
-4. Deploy
+### Manual Deployment
 
-### Firebase Hosting
+1. Build the project:
 
 ```bash
 npm run build
-firebase init hosting
-firebase deploy --only hosting
 ```
 
-### Netlify
+2. The build output will be in the `dist/` directory
 
-1. Connect GitHub repository
-2. Build command: `npm run build`
-3. Publish directory: `dist`
-4. Add environment variables
+### GitHub Pages Setup
+
+To deploy your own instance:
+
+1. Fork this repository
+2. Go to **Settings** → **Pages**
+3. Set **Source** to **GitHub Actions**
+4. Add your Firebase configuration as repository secrets:
+   - `VITE_FIREBASE_API_KEY`
+   - `VITE_FIREBASE_AUTH_DOMAIN`
+   - `VITE_FIREBASE_PROJECT_ID`
+   - `VITE_FIREBASE_STORAGE_BUCKET`
+   - `VITE_FIREBASE_MESSAGING_SENDER_ID`
+   - `VITE_FIREBASE_APP_ID`
+5. Push to `main` branch to trigger deployment
 
 ## 📊 Database Schema
 
@@ -224,6 +254,9 @@ firebase deploy --only hosting
 - ✅ Rule-based AI insights
 - ✅ Watchlist manager
 - ✅ Performance analytics
+- ✅ Comprehensive test coverage
+- ✅ CI/CD with GitHub Actions
+- ✅ GitHub Pages deployment
 
 ### v2 (Planned)
 - [ ] Broker API integration (Zerodha, Groww)
@@ -249,12 +282,10 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-
 ## 🙏 Acknowledgments
 
 - Firebase for backend infrastructure
 - Recharts for beautiful data visualizations
 - Tailwind CSS for styling
 - React team for the amazing framework
-
-
+- Vitest and Testing Library for testing tools

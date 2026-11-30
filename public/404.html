@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeSense AI</title>
+    <script>
+      // Single Page Apps for GitHub Pages
+      // https://github.com/rafgraph/spa-github-pages
+      // Store the redirect path and redirect to index.html
+      sessionStorage.setItem(
+        'redirect',
+        location.pathname.slice(0, -1) === '/404'
+          ? '/'
+          : location.pathname + location.search + location.hash
+      );
+      location.replace(
+        location.pathname.split('/').slice(0, -1).join('/') + '/'
+      );
+    </script>
+  </head>
+  <body></body>
+</html>

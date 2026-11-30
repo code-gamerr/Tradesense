@@ -20,14 +20,14 @@ export default function AnalyticsPage() {
   const monthlyData = useMemo(() => getMonthlyData(trades), [trades]);
 
   const cumulativeData = useMemo(() => {
-    let cumulative = 0;
-    return monthlyData.map((item) => {
-      cumulative += item.profit;
-      return {
+    return monthlyData.reduce((acc, item, index) => {
+      const cumulative = index === 0 ? item.profit : acc[index - 1].cumulative + item.profit;
+      acc.push({
         ...item,
         cumulative,
-      };
-    });
+      });
+      return acc;
+    }, []);
   }, [monthlyData]);
 
   if (loading) {

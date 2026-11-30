@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "firebase-config"
+description = "Detected Firebase configuration - ensure this is not a secret"
+regex = '''VITE_FIREBASE_'''
