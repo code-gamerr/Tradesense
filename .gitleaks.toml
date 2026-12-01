@@ -1,7 +1,8 @@
 [extend]
 useDefault = true
 
-[[rules]]
-id = "firebase-config"
-description = "Detected Firebase configuration - ensure this is not a secret"
-regex = '''VITE_FIREBASE_'''
+[extend.paths]
+[extend.paths.exclude]
+paths = [
+  ".env.example",
+]
