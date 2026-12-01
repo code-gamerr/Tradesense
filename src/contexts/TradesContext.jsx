@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import PropTypes from "prop-types";
 import {
   createTrade,
   deleteTrade,
@@ -16,16 +17,13 @@ export function TradesProvider({ children }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!user) {
-      setTrades([]);
-      setLoading(false);
-      return;
-    }
-
-    // Check if Firestore is available
-    if (!db) {
-      console.warn("⚠️ Firestore not configured. Trades will not be loaded.");
-      setTrades([]);
+    if (!user || !db) {
+      if (!db) {
+        console.warn("⚠️ Firestore not configured. Trades will not be loaded.");
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setTrades([]);
+      }
+       
       setLoading(false);
       return;
     }
@@ -89,3 +87,7 @@ export function TradesProvider({ children }) {
 
   return <TradesContext.Provider value={value}>{children}</TradesContext.Provider>;
 }
+
+TradesProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};

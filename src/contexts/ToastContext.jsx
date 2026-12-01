@@ -1,4 +1,5 @@
 import { useState } from "react";
+import PropTypes from "prop-types";
 import { ToastContext } from "./toastContextObject";
 
 export function ToastProvider({ children }) {
@@ -40,3 +41,7 @@ export function ToastProvider({ children }) {
     </ToastContext.Provider>
   );
 }
+
+ToastProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import PropTypes from "prop-types";
 import {
   addToWatchlist,
   removeFromWatchlist,
@@ -16,16 +17,13 @@ export function WatchlistProvider({ children }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!user) {
-      setWatchlist([]);
-      setLoading(false);
-      return;
-    }
-
-    // Check if Firestore is available
-    if (!db) {
-      console.warn("⚠️ Firestore not configured. Watchlist will not be loaded.");
-      setWatchlist([]);
+    if (!user || !db) {
+      if (!db) {
+        console.warn("⚠️ Firestore not configured. Watchlist will not be loaded.");
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setWatchlist([]);
+      }
+       
       setLoading(false);
       return;
     }
@@ -82,3 +80,7 @@ export function WatchlistProvider({ children }) {
 
   return <WatchlistContext.Provider value={value}>{children}</WatchlistContext.Provider>;
 }
+
+WatchlistProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};

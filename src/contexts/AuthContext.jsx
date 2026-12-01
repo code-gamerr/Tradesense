@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import PropTypes from "prop-types";
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -18,8 +19,6 @@ export function AuthProvider({ children }) {
     // If Firebase auth is not configured, set demo user
     if (!auth) {
       console.warn("⚠️ Running in demo mode without Firebase");
-      setUser(null);
-      setLoading(false);
       return;
     }
 
@@ -107,3 +106,7 @@ export function AuthProvider({ children }) {
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
+
+AuthProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};

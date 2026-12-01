@@ -17,8 +17,6 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-const COLORS = ["#0ea5e9", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6"];
-
 export default function DashboardPage() {
   const { trades, loading } = useTrades();
 

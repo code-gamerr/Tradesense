@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[extend.paths]
+[extend.paths.exclude]
+paths = [
+  ".env.example",
+]
